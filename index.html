@@ -7,18 +7,18 @@
     <style>
         *{
             box-sizing:border-box;
+            scroll-behavior:smooth;
         }
 
         body{
             margin:0;
-            font-family:"Segoe UI", Arial, sans-serif;
-            background:#ffffff;
-            color:#222;
-            font-size:15px;
+            font-family:"Inter", "Segoe UI", Arial, sans-serif;
+            background:#f4f7fb;
+            color:#172033;
         }
 
         a{
-            color:#b832a8;
+            color:#2563eb;
             text-decoration:none;
         }
 
@@ -26,236 +26,528 @@
             text-decoration:underline;
         }
 
-        /* Top navbar */
+        /* ================= NAVBAR ================= */
+
         .navbar{
-            width:100%;
-            height:42px;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            border-bottom:1px solid #ddd;
-            background:#fafafa;
             position:sticky;
             top:0;
             z-index:1000;
+            background:rgba(255,255,255,0.92);
+            backdrop-filter:blur(14px);
+            border-bottom:1px solid #e5eaf3;
+        }
+
+        .nav-inner{
+            max-width:1180px;
+            margin:0 auto;
+            padding:15px 24px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-weight:800;
+            font-size:22px;
+            letter-spacing:0.5px;
+            color:#111827;
+        }
+
+        .logo span{
+            color:#2563eb;
         }
 
         .nav-links{
             display:flex;
-            gap:18px;
+            gap:22px;
             list-style:none;
             margin:0;
             padding:0;
             font-size:14px;
-        }
-
-        .nav-links a{
-            color:#555;
-        }
-
-        .nav-links a.active{
-            color:#b832a8;
-        }
-
-        /* Main wrapper */
-        .container{
-            max-width:960px;
-            margin:0 auto;
-            padding:45px 20px;
-        }
-
-        /* Header */
-        .profile-header{
-            display:flex;
-            justify-content:space-between;
-            align-items:flex-start;
-            gap:40px;
-        }
-
-        .intro{
-            flex:1;
-        }
-
-        .intro h1{
-            font-size:34px;
-            font-weight:400;
-            margin:0 0 18px 0;
-        }
-
-        .intro p{
-            line-height:1.55;
-            margin:8px 0;
-        }
-
-        .profile-img{
-            width:190px;
-            height:210px;
-            object-fit:cover;
-            border-radius:5px;
-            box-shadow:0 4px 14px rgba(0,0,0,0.22);
-        }
-
-        .highlight{
-            color:#d4148e;
             font-weight:600;
         }
 
-        /* Research cards */
-        .research-grid{
-            display:grid;
-            grid-template-columns:repeat(3, 1fr);
-            gap:12px;
-            margin-top:28px;
+        .nav-links a{
+            color:#475569;
         }
 
-        .research-card{
-            border:1px solid #ddd;
-            border-radius:7px;
-            padding:13px 16px;
-            min-height:88px;
-            background:#fff;
-            display:flex;
-            gap:12px;
-        }
-
-        .icon{
-            color:#b832a8;
-            font-size:21px;
-            margin-top:3px;
-        }
-
-        .research-card h3{
-            margin:0 0 6px 0;
-            font-size:14px;
-            color:#000;
-        }
-
-        .research-card ul{
-            margin:0;
-            padding-left:14px;
-            font-size:12px;
-            line-height:1.35;
-            color:#333;
-        }
-
-        /* Notice boxes */
-        .notice{
-            margin-top:20px;
-            padding:14px 18px;
-            background:#f7eaf4;
-            border-radius:6px;
-            line-height:1.55;
-        }
-
-        .notice.gray{
-            background:#f2f2f2;
-            border-left:3px solid #bbb;
-        }
-
-        /* Buttons */
-        .button-row{
-            display:flex;
-            flex-wrap:wrap;
-            gap:12px;
-            margin-top:22px;
-        }
-
-        .pill-button{
-            border:1px solid #b832a8;
-            color:#b832a8;
-            border-radius:20px;
-            padding:8px 16px;
-            font-size:13px;
-            background:#fff;
-            box-shadow:0 3px 8px rgba(0,0,0,0.12);
-        }
-
-        .pill-button:hover{
-            background:#b832a8;
-            color:white;
+        .nav-links a:hover{
+            color:#2563eb;
             text-decoration:none;
         }
 
-        hr{
-            border:none;
-            border-top:1px solid #e5e5e5;
-            margin:32px 0 14px;
+        /* ================= HERO ================= */
+
+        .hero{
+            background:
+                radial-gradient(circle at top left, rgba(37,99,235,0.18), transparent 32%),
+                radial-gradient(circle at bottom right, rgba(124,58,237,0.16), transparent 30%),
+                linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+            border-bottom:1px solid #e5eaf3;
         }
 
-        section h2{
-            font-size:20px;
-            color:#b832a8;
-            margin-bottom:14px;
+        .hero-inner{
+            max-width:1180px;
+            margin:0 auto;
+            padding:78px 24px 70px;
+            display:grid;
+            grid-template-columns:1.45fr 0.85fr;
+            gap:50px;
+            align-items:center;
         }
 
-        .news ul{
-            padding-left:22px;
-            line-height:1.6;
-            margin-top:0;
-        }
-
-        .news li{
-            margin-bottom:6px;
-        }
-
-        .section-card{
-            background:#fff;
-            border:1px solid #e3e3e3;
-            border-radius:7px;
-            padding:18px;
-            line-height:1.65;
+        .tag{
+            display:inline-block;
+            padding:8px 14px;
+            border-radius:999px;
+            background:#dbeafe;
+            color:#1d4ed8;
+            font-weight:700;
+            font-size:13px;
             margin-bottom:18px;
         }
 
+        .hero h1{
+            font-size:52px;
+            line-height:1.08;
+            margin:0 0 14px;
+            color:#0f172a;
+        }
+
+        .hero h1 span{
+            color:#2563eb;
+        }
+
+        .subtitle{
+            font-size:22px;
+            line-height:1.45;
+            color:#334155;
+            margin-bottom:22px;
+            font-weight:500;
+        }
+
+        .hero p{
+            font-size:17px;
+            line-height:1.75;
+            color:#475569;
+            max-width:760px;
+        }
+
+        .highlight{
+            color:#7c3aed;
+            font-weight:700;
+        }
+
+        .hero-buttons{
+            margin-top:30px;
+            display:flex;
+            gap:14px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 21px;
+            border-radius:12px;
+            font-weight:700;
+            font-size:14px;
+            transition:0.25s;
+        }
+
+        .btn-primary{
+            background:#2563eb;
+            color:white;
+            box-shadow:0 10px 24px rgba(37,99,235,0.26);
+        }
+
+        .btn-primary:hover{
+            background:#1d4ed8;
+            text-decoration:none;
+            transform:translateY(-2px);
+        }
+
+        .btn-outline{
+            border:1px solid #cbd5e1;
+            color:#1e293b;
+            background:white;
+        }
+
+        .btn-outline:hover{
+            border-color:#2563eb;
+            color:#2563eb;
+            text-decoration:none;
+            transform:translateY(-2px);
+        }
+
+        .profile-panel{
+            background:rgba(255,255,255,0.78);
+            border:1px solid #dbe3ef;
+            border-radius:26px;
+            padding:26px;
+            box-shadow:0 24px 50px rgba(15,23,42,0.12);
+        }
+
+        .profile-panel img{
+            width:100%;
+            max-width:280px;
+            height:300px;
+            object-fit:cover;
+            border-radius:22px;
+            display:block;
+            margin:0 auto 22px;
+            box-shadow:0 18px 35px rgba(15,23,42,0.22);
+        }
+
+        .profile-info{
+            text-align:center;
+        }
+
+        .profile-info h3{
+            margin:0;
+            font-size:21px;
+            color:#0f172a;
+        }
+
+        .profile-info p{
+            font-size:14px;
+            line-height:1.55;
+            color:#64748b;
+            margin:8px 0 0;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats{
+            max-width:1180px;
+            margin:-34px auto 0;
+            padding:0 24px;
+            position:relative;
+            z-index:5;
+        }
+
+        .stats-grid{
+            background:#ffffff;
+            border:1px solid #e5eaf3;
+            border-radius:22px;
+            box-shadow:0 16px 36px rgba(15,23,42,0.08);
+            display:grid;
+            grid-template-columns:repeat(4, 1fr);
+            overflow:hidden;
+        }
+
+        .stat-box{
+            padding:24px 18px;
+            text-align:center;
+            border-right:1px solid #e5eaf3;
+        }
+
+        .stat-box:last-child{
+            border-right:none;
+        }
+
+        .stat-number{
+            font-size:34px;
+            font-weight:900;
+            color:#2563eb;
+            margin-bottom:5px;
+        }
+
+        .stat-label{
+            color:#475569;
+            font-size:14px;
+            font-weight:700;
+        }
+
+        /* ================= GENERAL SECTION ================= */
+
+        section{
+            max-width:1180px;
+            margin:0 auto;
+            padding:70px 24px 0;
+        }
+
+        .section-title{
+            margin-bottom:26px;
+        }
+
+        .section-title h2{
+            font-size:34px;
+            margin:0 0 8px;
+            color:#0f172a;
+        }
+
+        .section-title p{
+            margin:0;
+            color:#64748b;
+            font-size:16px;
+            line-height:1.65;
+            max-width:760px;
+        }
+
+        /* ================= RESEARCH VISION ================= */
+
+        .vision-card{
+            background:#0f172a;
+            color:white;
+            border-radius:28px;
+            padding:36px;
+            position:relative;
+            overflow:hidden;
+            box-shadow:0 18px 38px rgba(15,23,42,0.18);
+        }
+
+        .vision-card::after{
+            content:"";
+            position:absolute;
+            width:220px;
+            height:220px;
+            border-radius:50%;
+            background:rgba(37,99,235,0.28);
+            right:-70px;
+            top:-70px;
+        }
+
+        .vision-card p{
+            max-width:880px;
+            font-size:18px;
+            line-height:1.8;
+            color:#dbeafe;
+            position:relative;
+            z-index:1;
+        }
+
+        .vision-card b{
+            color:white;
+        }
+
+        /* ================= RESEARCH AREAS ================= */
+
+        .research-grid{
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:20px;
+        }
+
+        .research-card{
+            background:white;
+            border:1px solid #e5eaf3;
+            border-radius:22px;
+            padding:24px;
+            box-shadow:0 10px 26px rgba(15,23,42,0.06);
+            transition:0.25s;
+        }
+
+        .research-card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 18px 35px rgba(15,23,42,0.10);
+        }
+
+        .research-icon{
+            width:46px;
+            height:46px;
+            border-radius:14px;
+            background:#eff6ff;
+            color:#2563eb;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:22px;
+            margin-bottom:18px;
+        }
+
+        .research-card h3{
+            margin:0 0 10px;
+            font-size:19px;
+            color:#0f172a;
+        }
+
+        .research-card p{
+            color:#64748b;
+            line-height:1.65;
+            font-size:15px;
+            margin:0;
+        }
+
+        /* ================= PUBLICATION HIGHLIGHT ================= */
+
+        .pub-highlight{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:22px;
+        }
+
+        .pub-card{
+            background:white;
+            border:1px solid #e5eaf3;
+            border-radius:22px;
+            padding:26px;
+            box-shadow:0 10px 26px rgba(15,23,42,0.06);
+        }
+
+        .pub-card h3{
+            margin:0 0 12px;
+            color:#0f172a;
+            font-size:21px;
+        }
+
+        .pub-card p{
+            margin:0;
+            color:#64748b;
+            line-height:1.7;
+        }
+
+        .pub-badge{
+            display:inline-block;
+            background:#dcfce7;
+            color:#166534;
+            padding:6px 11px;
+            border-radius:999px;
+            font-size:12px;
+            font-weight:800;
+            margin-bottom:14px;
+        }
+
+        .pub-badge.review{
+            background:#fef3c7;
+            color:#92400e;
+        }
+
+        /* ================= TEACHING ================= */
+
+        .teaching-box{
+            background:white;
+            border:1px solid #e5eaf3;
+            border-radius:24px;
+            padding:30px;
+            box-shadow:0 10px 26px rgba(15,23,42,0.06);
+        }
+
+        .teaching-box p{
+            color:#64748b;
+            line-height:1.75;
+            font-size:16px;
+        }
+
         .courses{
-            columns:2;
-            padding-left:20px;
+            display:grid;
+            grid-template-columns:repeat(2, 1fr);
+            gap:12px;
+            margin-top:20px;
+        }
+
+        .course{
+            background:#f8fafc;
+            border:1px solid #e2e8f0;
+            padding:13px 15px;
+            border-radius:14px;
+            color:#334155;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:22px;
+        }
+
+        .contact-card{
+            background:white;
+            border:1px solid #e5eaf3;
+            border-radius:22px;
+            padding:26px;
+            box-shadow:0 10px 26px rgba(15,23,42,0.06);
+        }
+
+        .contact-card h3{
+            margin:0 0 14px;
+            color:#0f172a;
+        }
+
+        .contact-card p{
+            margin:9px 0;
+            color:#64748b;
+            line-height:1.6;
         }
 
         footer{
-            margin-top:40px;
-            padding:20px;
             text-align:center;
-            color:#777;
-            font-size:13px;
-            border-top:1px solid #eee;
+            margin-top:70px;
+            padding:30px 20px;
+            color:#64748b;
+            border-top:1px solid #e5eaf3;
+            background:white;
+            font-size:14px;
         }
 
-        /* Responsive */
-        @media(max-width:800px){
-            .profile-header{
-                flex-direction:column-reverse;
-                align-items:center;
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:900px){
+            .hero-inner{
+                grid-template-columns:1fr;
                 text-align:center;
             }
 
-            .profile-img{
-                width:170px;
-                height:190px;
+            .hero p{
+                margin-left:auto;
+                margin-right:auto;
+            }
+
+            .hero-buttons{
+                justify-content:center;
+            }
+
+            .stats-grid{
+                grid-template-columns:repeat(2, 1fr);
             }
 
             .research-grid{
+                grid-template-columns:1fr 1fr;
+            }
+
+            .pub-highlight,
+            .contact-grid{
                 grid-template-columns:1fr;
             }
 
-            .button-row{
-                justify-content:center;
-            }
-
-            .courses{
-                columns:1;
+            .nav-inner{
+                flex-direction:column;
+                gap:12px;
             }
 
             .nav-links{
-                gap:10px;
-                font-size:12px;
                 flex-wrap:wrap;
                 justify-content:center;
             }
+        }
 
-            .navbar{
-                height:auto;
-                padding:10px;
+        @media(max-width:600px){
+            .hero h1{
+                font-size:38px;
+            }
+
+            .subtitle{
+                font-size:18px;
+            }
+
+            .research-grid,
+            .courses{
+                grid-template-columns:1fr;
+            }
+
+            .stats-grid{
+                grid-template-columns:1fr;
+            }
+
+            .stat-box{
+                border-right:none;
+                border-bottom:1px solid #e5eaf3;
+            }
+
+            .stat-box:last-child{
+                border-bottom:none;
             }
         }
     </style>
@@ -264,199 +556,306 @@
 <body>
 
 <nav class="navbar">
-    <ul class="nav-links">
-        <li><a class="active" href="#home">Home</a></li>
-        <li><a href="publist.html">Publications</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#teaching">Teaching</a></li>
-        <li><a href="CV.pdf" target="_blank">CV</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-inner">
+        <div class="logo">SPS<span>.</span></div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#vision">Research Vision</a></li>
+            <li><a href="#research">Research Areas</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="CV.pdf" target="_blank">CV</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
 </nav>
 
-<div class="container" id="home">
+<header class="hero" id="home">
+    <div class="hero-inner">
 
-    <div class="profile-header">
-        <div class="intro">
-            <h1>Satirtha Paul Shyam</h1>
+        <div>
+            <div class="tag">Medical AI | Probabilistic Deep Learning | Computer Vision</div>
+
+            <h1>
+                Satirtha Paul <span>Shyam</span>
+            </h1>
+
+            <div class="subtitle">
+                Researcher in Ambiguity-Aware Medical Image Segmentation
+            </div>
 
             <p>
-                Lecturer,<br>
-                <a href="#">Department of Electrical and Electronic Engineering</a>,<br>
-                <a href="#">Green University of Bangladesh</a>
+                My research focuses on <span class="highlight">medical image analysis</span>,
+                <span class="highlight">uncertainty-aware deep learning</span>, and
+                <span class="highlight">generative segmentation models</span>. I am particularly
+                interested in modeling inter-observer variability and aleatoric uncertainty in medical
+                segmentation, where multiple clinically valid annotations may exist for the same image.
             </p>
 
             <p>
-                M.Sc. in Electrical and Electronic Engineering,<br>
-                <a href="#">Bangladesh University of Engineering and Technology</a>
+                My current work explores probabilistic deep learning, diffusion models, variational
+                autoencoders, normalizing flows, and classical image segmentation methods for building
+                reliable and clinically meaningful medical AI systems.
             </p>
 
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="publist.html">View Publications</a>
+                <a class="btn btn-outline" href="CV.pdf" target="_blank">Download CV</a>
+                <a class="btn btn-outline" href="https://scholar.google.com/citations?user=1hF5pfUAAAAJ" target="_blank">Google Scholar</a>
+            </div>
+        </div>
+
+        <div class="profile-panel">
+            <img src="Profile.jpeg" alt="Satirtha Paul Shyam">
+
+            <div class="profile-info">
+                <h3>Satirtha Paul Shyam</h3>
+                <p>
+                    Lecturer, Department of EEE<br>
+                    Green University of Bangladesh
+                </p>
+                <p>
+                    M.Sc. in EEE, BUET<br>
+                    Research Area: Medical AI & Probabilistic Segmentation
+                </p>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Q1 Journal Published</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Conference Papers</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Journals Under Review</div>
+        </div>
+
+        <div class="stat-box">
+            <div class="stat-number">Q1</div>
+            <div class="stat-label">Ongoing Journal Works</div>
+        </div>
+    </div>
+</div>
+
+<section id="vision">
+    <div class="section-title">
+        <h2>Research Vision</h2>
+        <p>
+            My research goal is to develop medical AI models that can understand uncertainty,
+            represent multiple valid clinical interpretations, and provide reliable segmentation
+            outputs for real-world medical decision support.
+        </p>
+    </div>
+
+    <div class="vision-card">
+        <p>
+            In many medical imaging tasks, a single image may have more than one acceptable
+            annotation due to differences among expert observers. Instead of forcing a model to
+            learn only one deterministic answer, my work focuses on learning the
+            <b>distribution of possible segmentations</b>. This allows the model to generate
+            diverse yet anatomically meaningful predictions and better capture ambiguity,
+            aleatoric uncertainty, and inter-observer variability.
+        </p>
+    </div>
+</section>
+
+<section id="research">
+    <div class="section-title">
+        <h2>Research Areas</h2>
+        <p>
+            My work combines computer vision, probabilistic modeling, and generative AI for
+            medical image analysis.
+        </p>
+    </div>
+
+    <div class="research-grid">
+
+        <div class="research-card">
+            <div class="research-icon">🧠</div>
+            <h3>Ambiguous Medical Segmentation</h3>
             <p>
-                My research focuses on building <span class="highlight">uncertainty-aware and ambiguity-aware AI systems</span>
-                for medical image analysis. Recent topics include medical image segmentation,
-                probabilistic deep learning, diffusion models, variational autoencoders,
-                normalizing flows, and active contour models.
+                Modeling multiple clinically plausible segmentation masks instead of producing
+                only one deterministic output.
             </p>
         </div>
 
-        <img class="profile-img" src="Profile.jpeg" alt="Satirtha Paul Shyam">
+        <div class="research-card">
+            <div class="research-icon">🎲</div>
+            <h3>Aleatoric Uncertainty</h3>
+            <p>
+                Capturing uncertainty caused by image ambiguity, noisy boundaries, and
+                inter-observer annotation variability.
+            </p>
+        </div>
+
+        <div class="research-card">
+            <div class="research-icon">🌊</div>
+            <h3>Normalizing Flows</h3>
+            <p>
+                Enriching latent distributions for more flexible and expressive probabilistic
+                medical image segmentation.
+            </p>
+        </div>
+
+        <div class="research-card">
+            <div class="research-icon">🧬</div>
+            <h3>Generative Segmentation Models</h3>
+            <p>
+                Developing segmentation frameworks based on VAEs, diffusion models, and
+                probabilistic latent-variable modeling.
+            </p>
+        </div>
+
+        <div class="research-card">
+            <div class="research-icon">📷</div>
+            <h3>Medical Image Analysis</h3>
+            <p>
+                Applying deep learning and classical image processing techniques to organ,
+                lesion, and anatomical structure segmentation.
+            </p>
+        </div>
+
+        <div class="research-card">
+            <div class="research-icon">〰️</div>
+            <h3>Active Contour Models</h3>
+            <p>
+                Exploring classical segmentation methods such as snakes, level sets, and
+                contour-based boundary refinement.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="publications">
+    <div class="section-title">
+        <h2>Publication Profile</h2>
+        <p>
+            My publication record includes journal and conference contributions in medical image
+            segmentation, probabilistic deep learning, computer vision, and related AI topics.
+        </p>
     </div>
 
-    <div class="research-grid" id="research">
-        <div class="research-card">
-            <div class="icon">●</div>
-            <div>
-                <h3>Medical Image Analysis</h3>
-                <ul>
-                    <li>Medical image segmentation</li>
-                    <li>Organ and lesion segmentation</li>
-                    <li>Classical image processing</li>
-                </ul>
-            </div>
+    <div class="pub-highlight">
+
+        <div class="pub-card">
+            <span class="pub-badge">Published</span>
+            <h3>1 Q1 Journal Article</h3>
+            <p>
+                Published a Q1 journal article on probabilistic deep learning and ambiguity-aware
+                medical image segmentation, focusing on uncertainty modeling and diverse
+                segmentation hypothesis generation.
+            </p>
         </div>
 
-        <div class="research-card">
-            <div class="icon">◆</div>
-            <div>
-                <h3>Probabilistic Deep Learning</h3>
-                <ul>
-                    <li>Aleatoric uncertainty</li>
-                    <li>Ambiguous segmentation</li>
-                    <li>Inter-observer variability</li>
-                </ul>
-            </div>
+        <div class="pub-card">
+            <span class="pub-badge">Published</span>
+            <h3>12 Conference Papers</h3>
+            <p>
+                Authored and co-authored twelve conference papers covering medical image analysis,
+                computer vision, signal processing, classical segmentation, and deep learning-based
+                approaches.
+            </p>
         </div>
 
-        <div class="research-card">
-            <div class="icon">◉</div>
-            <div>
-                <h3>Generative Models</h3>
-                <ul>
-                    <li>Diffusion models</li>
-                    <li>Variational autoencoders</li>
-                    <li>Normalizing flows</li>
-                </ul>
-            </div>
+        <div class="pub-card">
+            <span class="pub-badge review">Under Review</span>
+            <h3>2 Journal Manuscripts Under Review</h3>
+            <p>
+                Currently have two journal manuscripts under review, continuing my research direction
+                in probabilistic and generative medical image segmentation.
+            </p>
         </div>
 
-        <div class="research-card">
-            <div class="icon">✦</div>
-            <div>
-                <h3>Computer Vision</h3>
-                <ul>
-                    <li>Semantic segmentation</li>
-                    <li>Image restoration</li>
-                    <li>Vision-based diagnosis</li>
-                </ul>
-            </div>
+        <div class="pub-card">
+            <span class="pub-badge review">Ongoing</span>
+            <h3>Ongoing Q1 Journal Works</h3>
+            <p>
+                I am actively working on additional Q1 journal manuscripts related to uncertainty-aware
+                medical AI, normalizing flows, diffusion models, and ambiguity-aware segmentation.
+            </p>
         </div>
 
-        <div class="research-card">
-            <div class="icon">◌</div>
-            <div>
-                <h3>Active Contour Models</h3>
-                <ul>
-                    <li>Snake models</li>
-                    <li>Level-set methods</li>
-                    <li>Boundary refinement</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="research-card">
-            <div class="icon">∞</div>
-            <div>
-                <h3>Current Focus</h3>
-                <ul>
-                    <li>Ambiguity-aware segmentation</li>
-                    <li>Uncertainty modeling</li>
-                    <li>Medical AI reliability</li>
-                </ul>
-            </div>
-        </div>
     </div>
 
-    <div class="notice">
-        I am interested in research collaboration in computer vision, medical image analysis,
-        probabilistic deep learning, and generative AI. Please check my details and contact me
-        through email if you are interested.
+    <div class="hero-buttons" style="margin-top:26px;">
+        <a class="btn btn-primary" href="publist.html">Full Publication List</a>
+        <a class="btn btn-outline" href="https://scholar.google.com/citations?user=1hF5pfUAAAAJ" target="_blank">Google Scholar Profile</a>
     </div>
+</section>
 
-    <div class="notice gray">
-        All academic and professional communication should be made directly through my official email.
-        I am open to research collaboration, academic discussion, and project supervision.
-    </div>
-
-    <div class="button-row">
-        <a class="pill-button" href="https://scholar.google.com/citations?user=1hF5pfUAAAAJ" target="_blank">Google Scholar</a>
-        <a class="pill-button" href="publist.html">Publications</a>
-        <a class="pill-button" href="CV.pdf" target="_blank">CV</a>
-        <a class="pill-button" href="certs.pdf" target="_blank">Certificates</a>
-        <a class="pill-button" href="educational_certs.pdf" target="_blank">Educational Certificates</a>
-        <a class="pill-button" href="#contact">Contact</a>
-    </div>
-
-    <hr>
-
-    <section class="news">
-        <h2>News</h2>
-        <ul>
-            <li><b>(2026)</b> Completed M.Sc. in Electrical and Electronic Engineering from BUET.</li>
-            <li><b>(2026)</b> Research work focused on ambiguity-aware medical image segmentation.</li>
-            <li><b>(2025)</b> Continued teaching undergraduate EEE courses at Green University of Bangladesh.</li>
-            <li><b>(2025)</b> Worked on probabilistic deep learning, diffusion models, and normalizing flows for medical image segmentation.</li>
-        </ul>
-    </section>
-
-    <hr>
-
-    <section id="teaching">
+<section id="teaching">
+    <div class="section-title">
         <h2>Teaching Experience</h2>
+        <p>
+            I teach undergraduate courses in Electrical and Electronic Engineering, combining
+            theoretical foundations with computational and practical understanding.
+        </p>
+    </div>
 
-        <div class="section-card">
-            <p>
-                I have been teaching in the Department of Electrical and Electronic Engineering
-                at Green University of Bangladesh for approximately two years. My teaching areas include
-                signal processing, communication systems, semiconductor devices, electromagnetics,
-                microprocessors, numerical methods, and introductory electrical engineering.
-            </p>
+    <div class="teaching-box">
+        <p>
+            I have been teaching in the Department of Electrical and Electronic Engineering
+            at Green University of Bangladesh for approximately two years. My teaching experience
+            covers signal processing, communication systems, semiconductor devices, electromagnetics,
+            microprocessors, numerical methods, and introductory electrical engineering.
+        </p>
 
-            <h3>Courses Taught</h3>
-
-            <ul class="courses">
-                <li>EEE 335 – Digital Signal Processing</li>
-                <li>EEE 309 – Solid State Devices</li>
-                <li>EEE 205 – Engineering Electromagnetics</li>
-                <li>EEE 317 – Microprocessor and Interfacing</li>
-                <li>EEE 307 – Communication Theory</li>
-                <li>MATH 301 – Numerical Methods</li>
-                <li>EEE 101 – Introduction to Electrical Engineering</li>
-            </ul>
+        <div class="courses">
+            <div class="course">EEE 335 – Digital Signal Processing</div>
+            <div class="course">EEE 309 – Solid State Devices</div>
+            <div class="course">EEE 205 – Engineering Electromagnetics</div>
+            <div class="course">EEE 317 – Microprocessor and Interfacing</div>
+            <div class="course">EEE 307 – Communication Theory</div>
+            <div class="course">MATH 301 – Numerical Methods</div>
+            <div class="course">EEE 101 – Introduction to Electrical Engineering</div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <hr>
-
-    <section id="contact">
+<section id="contact">
+    <div class="section-title">
         <h2>Contact</h2>
+        <p>
+            I am open to academic collaboration, research discussion, and opportunities in
+            computer vision, medical AI, and probabilistic deep learning.
+        </p>
+    </div>
 
-        <div class="section-card">
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <h3>Academic Contact</h3>
             <p><b>Email:</b> <a href="mailto:shyam@eee.green.edu.bd">shyam@eee.green.edu.bd</a></p>
             <p><b>Phone:</b> +8801783446734</p>
-            <p>
-                <b>Google Scholar:</b>
-                <a href="https://scholar.google.com/citations?user=1hF5pfUAAAAJ" target="_blank">
-                    View Profile
-                </a>
-            </p>
+            <p><b>Location:</b> Cumilla, Bangladesh</p>
         </div>
-    </section>
 
-    <footer>
-        © 2026 Satirtha Paul Shyam
-    </footer>
+        <div class="contact-card">
+            <h3>Profiles</h3>
+            <p><b>Google Scholar:</b> <a href="https://scholar.google.com/citations?user=1hF5pfUAAAAJ" target="_blank">View Profile</a></p>
+            <p><b>ResearchGate:</b> <a href="https://www.researchgate.net/profile/Satirtha-Shyam" target="_blank">View Profile</a></p>
+            <p><b>Personal Website:</b> <a href="https://shyam-afk.github.io/satirthapaulshyam.github.io" target="_blank">Visit Website</a></p>
+        </div>
 
-</div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Satirtha Paul Shyam | Medical AI, Computer Vision & Probabilistic Deep Learning
+</footer>
 
 </body>
 </html>
